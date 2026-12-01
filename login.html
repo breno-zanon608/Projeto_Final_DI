@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login – Red Dead Redemption 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="acessibilidade.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <a class="logo" href="index.html#inicio">The true goty</a>
+  </header>
+
+  <main id="conteudo" class="login-pagina">
+    <div class="cartao login-caixa">
+      <h1>Entrar</h1>
+
+      <!-- novalidate: desliga as mensagens do navegador para usarmos as nossas -->
+      <form id="form-login" novalidate>
+
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="email" aria-describedby="erro-email">
+        <p id="erro-email" class="msg" role="alert"></p>
+
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" aria-describedby="erro-senha">
+        <p id="erro-senha" class="msg" role="alert"></p>
+
+        <label class="mostrar-senha">
+          <input type="checkbox" id="mostrar"> Mostrar senha
+        </label>
+
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto acadêmico e de iniciação científica. Site de fãs, sem vínculo com a Rockstar Games.</p>
+    <p>Red Dead Redemption 2 é marca da Rockstar Games. © 2026</p>
+  </footer>
+
+  <script>
+    // Elementos da página
+    const form   = document.querySelector("#form-login");
+    const email  = document.querySelector("#email");
+    const senha  = document.querySelector("#senha");
+    const mostrar = document.querySelector("#mostrar");
+
+    // 1. Mostrar ou esconder a senha
+    mostrar.addEventListener("change", () => {
+      senha.type = mostrar.checked ? "text" : "password";
+    });
+
+    // 2. Validações: devolvem o texto do erro, ou "" se estiver tudo certo
+    function validarEmail(valor) {
+      const formato = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  // algo@algo.algo
+      if (valor === "") return "Erro: digite seu e-mail.";
+      if (!formato.test(valor)) return "Erro: e-mail inválido. Exemplo: nome@dominio.com";
+      return "";
+    }
+
+    function validarSenha(valor) {
+      if (valor === "") return "Erro: digite sua senha.";
+      if (valor.length < 6) return "Erro: a senha precisa ter pelo menos 6 caracteres.";
+      return "";
+    }
+
+    // 3. Mostra o erro embaixo do campo (ou limpa, se o texto for "")
+    function mostrarErro(campo, texto) {
+      document.querySelector("#erro-" + campo.id).textContent = texto;
+      campo.setAttribute("aria-invalid", texto !== "");
+    }
+
+    // 4. Ao clicar em "Entrar": valida e, se estiver certo, vai para o site
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();  // impede o envio padrão do formulário
+
+      const erroEmail = validarEmail(email.value.trim());
+      const erroSenha = validarSenha(senha.value);
+
+      mostrarErro(email, erroEmail);
+      mostrarErro(senha, erroSenha);
+
+      if (erroEmail === "" && erroSenha === "") {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
+</body>
+</html>
