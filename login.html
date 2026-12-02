@@ -21,7 +21,7 @@
     <div class="cartao login-caixa">
       <h1>Entrar</h1>
 
-      <!-- novalidate: desliga as mensagens do navegador para usarmos as nossas -->
+    
       <form id="form-login" novalidate>
 
         <label for="email">E-mail</label>
@@ -53,12 +53,12 @@
     const senha  = document.querySelector("#senha");
     const mostrar = document.querySelector("#mostrar");
 
-    // 1. Mostrar ou esconder a senha
+    // mostrar ou esconder a senha
     mostrar.addEventListener("change", () => {
       senha.type = mostrar.checked ? "text" : "password";
     });
 
-    // 2. Validações: devolvem o texto do erro, ou "" se estiver tudo certo
+    // validações: devolvem o texto do erro, ou "" se estiver tudo certo
     function validarEmail(valor) {
       const formato = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  // algo@algo.algo
       if (valor === "") return "Erro: digite seu e-mail.";
@@ -72,13 +72,13 @@
       return "";
     }
 
-    // 3. Mostra o erro embaixo do campo (ou limpa, se o texto for "")
+    // Mostra o erro embaixo do campo (ou limpa, se o texto for "")
     function mostrarErro(campo, texto) {
       document.querySelector("#erro-" + campo.id).textContent = texto;
       campo.setAttribute("aria-invalid", texto !== "");
     }
 
-    // 4. Ao clicar em "Entrar": valida e, se estiver certo, vai para o site
+    // Ao clicar em "Entrar": valida e, se estiver certo, vai para o site
     form.addEventListener("submit", (e) => {
       e.preventDefault();  // impede o envio padrão do formulário
 
