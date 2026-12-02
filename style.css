@@ -1,4 +1,4 @@
-/* ===== Paleta (Parte A do trabalho) ===== */
+/* paletas */
 :root {
   --marrom: #442C22;
   --couro: #5B3828;
@@ -15,6 +15,7 @@
   --alt: #E7D6AE;
   --link: var(--vermelho);
 }
+/*o q tem data-tema, as variaveis sao substituidas quando o atributo existe   */
 [data-tema="escuro"] {
   --fundo: var(--carvao);
   --texto: var(--papel);
@@ -23,7 +24,7 @@
   --alt: #2E211A;
   --link: var(--bege);
 }
-
+/* o css nunca usa uma cor fixa, ele usa as variaveis*/
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
