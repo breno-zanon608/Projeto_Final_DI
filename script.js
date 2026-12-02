@@ -1,5 +1,4 @@
-/* Dados de exemplo: x e y são porcentagens sobre a imagem do mapa.
-   AJUSTE as posições e os textos conforme a sua pesquisa. */
+
 const itens = [
   { id: "a1", cat: "animal", nome: "Urso Bharati (lendário)", x: 77, y: 20, desc: "Animal lendário de região montanhosa.", local: "Na clareira ao norte de O’Creagh’s Run (Grizzlies East, Ambarino)." },
   { id: "a2", cat: "animal", nome: "Tatanka (lendário)", x: 47, y: 69, desc: "Bisão lendário das planícies.", local: "Descampado Hennigan, sul do Riacho Stillwater (Nova Hanover)." },
